@@ -57,10 +57,14 @@ jobs:
           echo "tag=v$name-b$build" >> "$GITHUB_OUTPUT"
 
       - name: Compilar APK
+        # Tenta 2 vezes: às vezes o Gradle falha por um download pontual.
         run: |
-          flutter build apk --release \
-            --build-name=${{ steps.v.outputs.name }} \
-            --build-number=${{ steps.v.outputs.build }}
+          build() {
+            flutter build apk --release \
+              --build-name=${{ steps.v.outputs.name }} \
+              --build-number=${{ steps.v.outputs.build }}
+          }
+          build || { echo "::warning::Nova tentativa da compilação"; build; }
           cp build/app/outputs/flutter-apk/app-release.apk remember.apk
 
       - name: Publicar Release
