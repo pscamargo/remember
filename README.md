@@ -7,7 +7,7 @@ App Android de lembretes e listas (mercado, farmácia, viagem...), feita em Flut
 A cada `git push` na `main`, o GitHub Actions ([release.yml](.github/workflows/release.yml)):
 
 1. corre os testes;
-2. compila o APK com o número de build `1000 + nº da execução`;
+2. compila o APK com o número de build `10000 + nº da execução`;
 3. publica uma **Release** com o `remember.apk` e a mensagem do commit como notas.
 
 Ao abrir, a app consulta a última Release ([updater.dart](lib/updater.dart)). Se for mais
@@ -29,6 +29,6 @@ No telemóvel, na primeira atualização, permita ao navegador "instalar apps de
 ### Observações
 
 - O repositório tem de ser público (a app consulta a API do GitHub sem login).
-- Builds feitos no PC usam o número do `pubspec.yaml` (ex.: 2), mais baixo que os do
-  GitHub (1001+). Depois de instalar uma versão do GitHub, para instalar uma do PC é
+- Builds feitos no PC usam o número do `pubspec.yaml` (ex.: 2, ou 2000+ com `--split-per-abi`), mais baixo que os do
+  GitHub (10001+). Depois de instalar uma versão do GitHub, para instalar uma do PC é
   preciso desinstalar antes, ou usar `--build-number` maior.

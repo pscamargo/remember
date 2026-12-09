@@ -51,7 +51,7 @@ jobs:
         id: v
         run: |
           name=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
-          build=$((1000 + ${{ github.run_number }}))
+          build=$((10000 + ${{ github.run_number }}))
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "build=$build" >> "$GITHUB_OUTPUT"
           echo "tag=v$name-b$build" >> "$GITHUB_OUTPUT"
