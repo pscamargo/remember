@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../app_state.dart';
 import '../shopping.dart';
@@ -61,6 +62,7 @@ class StartScreen extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
+        bottomNavigationBar: const _VersionFooter(),
         body: ListView(
           padding: EdgeInsets.zero,
           children: [
@@ -273,6 +275,35 @@ class _MenuCard extends StatelessWidget {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Rodapé: "Ciranda Virtual: Remember v2.0.x", com a versão instalada.
+class _VersionFooter extends StatelessWidget {
+  const _VersionFooter();
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: FutureBuilder<PackageInfo>(
+          future: PackageInfo.fromPlatform(),
+          builder: (context, snap) {
+            final version = snap.data?.version;
+            return Text(
+              'Ciranda Virtual: Remember${version == null ? '' : ' v$version'}',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: AppColors.onBackgroundMuted,
+                fontWeight: FontWeight.w600,
+              ),
+            );
+          },
         ),
       ),
     );
